@@ -1,0 +1,5 @@
+อัปโหลดเข้าโฟลเดอร์ fitquest-site ใน GitHub (ชื่อซ้ำจะเขียนทับ):
+1) index.html            (เขียนทับของเดิม)
+2) catalog.json          (เขียนทับของเดิม)
+3) media/st-*.svg        (22 ไฟล์ ใส่ในโฟลเดอร์ media)
+จากนั้นกด Commit changes รอ Cloudflare 1-2 นาที แล้วรีเฟรชหน้าเว็บ

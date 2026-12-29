@@ -1048,6 +1048,443 @@
    "pk": 0,
    "mx": 50,
    "my": 50
+  },
+  {
+   "id": "st_neck",
+   "name": "ยืดคอด้านข้าง",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "shoulder"
+   ],
+   "media": "media/st-neck.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 20,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_cross",
+   "name": "ยืดไหล่ไขว้อก",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "shoulder"
+   ],
+   "media": "media/st-cross.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 20,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_tri",
+   "name": "ยืดต้นแขนหลัง",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "triceps"
+   ],
+   "media": "media/st-tri.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 20,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_chest",
+   "name": "เปิดอก",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "chest",
+    "shoulder"
+   ],
+   "media": "media/st-chest.svg",
+   "m": "t",
+   "ps": 1,
+   "pt": 25,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_wrist",
+   "name": "ยืดข้อมือและแขนท่อนล่าง",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "forearm"
+   ],
+   "media": "media/st-wrist.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 20,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_side",
+   "name": "ยืดข้างลำตัว",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "back"
+   ],
+   "media": "media/st-side.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 20,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_cobra",
+   "name": "ท่างูเห่า",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "back"
+   ],
+   "media": "media/st-cobra.svg",
+   "m": "t",
+   "ps": 1,
+   "pt": 25,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_child",
+   "name": "ท่าเด็ก",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "back",
+    "shoulder"
+   ],
+   "media": "media/st-child.svg",
+   "m": "t",
+   "ps": 1,
+   "pt": 60,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_cat",
+   "name": "แมว-วัว",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "back"
+   ],
+   "media": "media/st-cat.svg",
+   "m": "t",
+   "ps": 1,
+   "pt": 60,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_hipf",
+   "name": "ยืดสะโพกด้านหน้า",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "quads",
+    "glutes"
+   ],
+   "media": "media/st-hipf.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 30,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_fly",
+   "name": "ผีเสื้อ (ต้นขาด้านใน)",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "glutes"
+   ],
+   "media": "media/st-fly.svg",
+   "m": "t",
+   "ps": 1,
+   "pt": 30,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_quad",
+   "name": "ยืดต้นขาหน้า",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "quads"
+   ],
+   "media": "media/st-quad.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 30,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_fold",
+   "name": "ยืดต้นขาด้านหลัง",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "hams",
+    "back"
+   ],
+   "media": "media/st-fold.svg",
+   "m": "t",
+   "ps": 1,
+   "pt": 30,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_calf",
+   "name": "ยืดน่องกับกำแพง",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "calves"
+   ],
+   "media": "media/st-calf.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 30,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_seat",
+   "name": "ยืดต้นขาหลังแบบนั่ง",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "hams"
+   ],
+   "media": "media/st-seat.svg",
+   "m": "t",
+   "ps": 1,
+   "pt": 30,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_fig4",
+   "name": "ยืดสะโพก (ท่าเลข 4)",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "glutes"
+   ],
+   "media": "media/st-fig4.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 30,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_lham",
+   "name": "ยืดต้นขาหลัง (นอนหงาย)",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "hams"
+   ],
+   "media": "media/st-lham.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 30,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_chairham",
+   "name": "ยืดต้นขาหลัง (นั่งเก้าอี้)",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "hams"
+   ],
+   "media": "media/st-chairham.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 30,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_door",
+   "name": "ยืดอกที่กรอบประตู",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "chest",
+    "shoulder"
+   ],
+   "media": "media/st-door.svg",
+   "m": "t",
+   "ps": 1,
+   "pt": 30,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_ctwist",
+   "name": "บิดตัวบนเก้าอี้",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "back"
+   ],
+   "media": "media/st-ctwist.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 20,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_ltwist",
+   "name": "นอนบิดเข่าเอียงข้าง",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "back"
+   ],
+   "media": "media/st-ltwist.svg",
+   "m": "t",
+   "ps": 2,
+   "pt": 45,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "st_legsup",
+   "name": "ยกขาพิงกำแพง",
+   "type": "y",
+   "eq": "เสื่อโยคะ",
+   "mu": [
+    "calves"
+   ],
+   "media": "media/st-legsup.svg",
+   "m": "t",
+   "ps": 1,
+   "pt": 180,
+   "sub": "str",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "ar_walk15",
+   "name": "เดินเบา 15 นาที",
+   "type": "y",
+   "eq": "ไม่ใช้อุปกรณ์",
+   "mu": [
+    "quads",
+    "calves"
+   ],
+   "media": "",
+   "m": "t",
+   "ps": 1,
+   "pt": 900,
+   "sub": "walk",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "ar_walk10",
+   "name": "เดินเบา 10 นาที",
+   "type": "y",
+   "eq": "ไม่ใช้อุปกรณ์",
+   "mu": [
+    "quads",
+    "calves"
+   ],
+   "media": "",
+   "m": "t",
+   "ps": 1,
+   "pt": 600,
+   "sub": "walk",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "ar_foam5",
+   "name": "โฟมโรลเลอร์ทั้งตัว",
+   "type": "y",
+   "eq": "ไม่ใช้อุปกรณ์",
+   "mu": [],
+   "media": "",
+   "m": "t",
+   "ps": 1,
+   "pt": 300,
+   "sub": "mob",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "ar_foam6",
+   "name": "โฟมโรลเลอร์ขา",
+   "type": "y",
+   "eq": "ไม่ใช้อุปกรณ์",
+   "mu": [
+    "quads",
+    "hams",
+    "calves"
+   ],
+   "media": "",
+   "m": "t",
+   "ps": 1,
+   "pt": 360,
+   "sub": "mob",
+   "mx": 50,
+   "my": 50
+  },
+  {
+   "id": "ar_breath",
+   "name": "หายใจลึก ๆ",
+   "type": "y",
+   "eq": "ไม่ใช้อุปกรณ์",
+   "mu": [],
+   "media": "",
+   "m": "t",
+   "ps": 1,
+   "pt": 180,
+   "sub": "yoga",
+   "mx": 50,
+   "my": 50
   }
  ],
  "sets": [
@@ -1210,6 +1647,59 @@
    "type": "w",
    "ex": [
     "ec75v3dx"
+   ],
+   "rd": 1
+  },
+  {
+   "id": "ar1",
+   "name": "Active recovery: Easy day",
+   "type": "y",
+   "ex": [
+    "ar_walk15",
+    "st_calf",
+    "st_quad",
+    "st_chairham",
+    "st_child",
+    "st_cat"
+   ],
+   "rd": 1
+  },
+  {
+   "id": "ar2",
+   "name": "Active recovery: Sore legs",
+   "type": "y",
+   "ex": [
+    "ar_walk10",
+    "st_quad",
+    "st_lham",
+    "st_fig4",
+    "ar_foam6"
+   ],
+   "rd": 1
+  },
+  {
+   "id": "ar3",
+   "name": "Active recovery: Desk reset",
+   "type": "y",
+   "ex": [
+    "st_neck",
+    "st_door",
+    "st_wrist",
+    "st_ctwist",
+    "st_child",
+    "st_cat"
+   ],
+   "rd": 1
+  },
+  {
+   "id": "ar4",
+   "name": "Active recovery: Sleep wind-down",
+   "type": "y",
+   "ex": [
+    "st_ltwist",
+    "st_legsup",
+    "st_child",
+    "ar_breath"
    ],
    "rd": 1
   }
