@@ -757,7 +757,7 @@ nav button::after{content:none!important}nav button.a{background:#e0533a!importa
 document.documentElement.dataset.theme="dark";
 const DN=["SUN","MON","TUE","WED","THU","FRI","SAT"],TYP=["c","w","y"];
 function week(){const s=new Date();s.setDate(s.getDate()-s.getDay());
-return`<div class="c hc"><h2>This week</h2><div class="hw">${DN.map((n,i)=>{const x=new Date(s);x.setDate(s.getDate()+i);const k=dk(x);return`<button class="${k==today()?"t ":""}${k==sel?"s":""}" onclick="sel='${k}';render()"><small>${n}</small><b>${x.getDate()}</b></button>`}).join("")}</div><button class="hmt" onclick="MV=!MV;render()">monthly<br>${MV?"˄":"˅"}</button>${MV?month():""}</div>`}
+return`<div class="c hc"><h2>This week</h2><div class="hw">${DN.map((n,i)=>{const x=new Date(s);x.setDate(s.getDate()+i);const k=dk(x);return`<button class="${k==today()?"t ":""}${k==sel?"s":""}" onclick="sel='${k}';render()"><small>${n}</small><b>${x.getDate()}</b><i>${S.ci[k]?"✅":""}${TYP.filter(q=>S.logs.some(l=>l.date==k&&lt(l)==q)).map(q=>IC[q]).join("")}</i></button>`}).join("")}</div><button class="hmt" onclick="MV=!MV;render()">monthly<br>${MV?"˄":"˅"}</button>${MV?month():""}</div>`}
 function month(){const y=cm.getFullYear(),m=cm.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let h=DN.map(d=>`<span>${d}</span>`).join("");
 for(let c=0;c<Math.ceil((f+n)/7)*7;c++){const i=c-f+1;if(i<1||i>n){h+="<button disabled></button>";continue}const k=y+"-"+pad(m+1)+"-"+pad(i),ts=new Set(S.logs.filter(l=>l.date==k).map(lt));
 h+=`<button class="${k==today()?"t ":""}${k==sel?"s":""}" onclick="sel='${k}';render()">${i}<i>${S.ci[k]?"✅":""}${TYP.filter(q=>ts.has(q)).map(q=>IC[q]).join("")}</i></button>`}
@@ -1097,6 +1097,76 @@ render();
 })();
 </script>
 <script>
+/* v41: back-dated logs, full log details, save photos */
+(()=>{
+const st=document.createElement("style");st.textContent=`.dsum .dst{cursor:pointer}.dinfo{font-size:13px;font-weight:600;color:#c9cede;line-height:1.5;margin-top:2px}.dmore{background:none!important;border:0;color:#ff8a65;padding:2px 0;font-weight:700}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.lv>div{background:#1b2338;border-radius:12px;padding:8px 10px;font-size:12px;color:#a3aac0}.lv b{display:block;font-size:18px;color:#fff}
+.lx{background:#1b2338;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px}.lx>div{display:flex;justify-content:space-between;gap:8px;color:#c9cede}
+#md .lv+* img{max-width:100%}.lpv img{width:100%;max-height:60vh;object-fit:contain}`;document.head.appendChild(st);
+const n1=v=>Math.round(v*10)/10,set=l=>S.sets.find(s=>s.id==l.set),exName=id=>(S.ex.find(x=>x.id==id)||{}).name||"ท่าที่ลบแล้ว",clock=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
+function stats(l){const t=lt(l),R=l.entries.flatMap(e=>e.rows),min=lmin(l),o=[["เวลารวม",n1(min)+" นาที"]];
+if(t=="c"){const km=R.reduce((a,r)=>a+(r[1]||0),0),sec=R.reduce((a,r)=>a+(r[0]||0),0);o.push(["ระยะทาง",n1(km*10)/10+" กม."]);if(km&&sec)o.push(["เพซเฉลี่ย",clock(sec/km)+" /กม."],["ความเร็วเฉลี่ย",n1(km/sec*3600)+" กม./ชม."])}
+else{o.push(["จำนวนท่า",l.entries.length+" ท่า"]);if(t=="w")o.push(["เซ็ตรวม",R.length+" เซ็ต"],["ครั้งรวม",R.reduce((a,r)=>a+(r[1]||0),0)+" ครั้ง"],["ปริมาณรวม",Math.round(R.reduce((a,r)=>a+(r[0]||0)*(r[1]||0),0))+" กก."])}
+const bw=(S.body||[]).slice().sort((a,b)=>a.d<b.d?-1:1).filter(x=>x.w).pop();
+if(bw&&min){const km=t=="c"?R.reduce((a,r)=>a+(r[1]||0),0):0,met=t=="w"?5:t=="y"?3:km?Math.min(15,Math.max(3,km/min*60)):6;o.push(["พลังงานโดยประมาณ",Math.round(met*bw.w*min/60)+" kcal"])}
+return o}
+const short=l=>stats(l).slice(1,lt(l)=="c"?3:4).map(x=>x[1]).join(" · ");
+const dd=dayDet;dayDet=function(){const box=document.createElement("div");box.innerHTML=dd();const ls=S.logs.filter(l=>l.date==sel);
+box.querySelectorAll(".dsi").forEach((el,i)=>{const l=ls[i],t=el.querySelector(".dst");if(!l||!t)return;t.setAttribute("onclick",`logView('${l.id}')`);t.lastElementChild.insertAdjacentHTML("beforeend",`<div class="dinfo">${short(l)}${l.back?" · ย้อนหลัง":""}</div><button class="dmore">ดูข้อมูลครบ ›</button>`)});
+const h=box.querySelector(".dsh");if(h&&sel<=today())h.insertAdjacentHTML("beforeend",`<button class="ib" onclick="backAdd()" aria-label="บันทึกย้อนหลัง" title="บันทึกย้อนหลัง"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`);
+return box.innerHTML};
+/* save a picture to the device */
+let dls=null;if(window.claude)claude.use("downloads").then(d=>dls=d);
+window.savePic=async src=>{try{const b=await(await fetch(src)).blob(),name="fitquest-"+Date.now()+"."+(b.type.split("/")[1]||"jpg").replace("jpeg","jpg");
+if(window.claude){if(!dls)return toast("หน้านี้บันทึกไฟล์ไม่ได้ ลองเปิดลิงก์ในเบราว์เซอร์");await dls.save({filename:name,data:b});return}
+const f=new File([b],name,{type:b.type});if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f]});
+const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){if(e.name!="AbortError")toast("ยังไม่ได้บันทึกรูป")}};
+const SB=`<button class="sbt" onclick="savePic(this.previousElementSibling.src)">💾 บันทึกรูป</button>`;
+big=function(id){const l=S.logs.find(x=>x.id==id);mdl(`<div class="lpv"><img src="${esc(l.photo)}" alt="">${SB}</div><button onclick="cls()">ปิด</button>`)};
+const av=aiView;window.aiView=(id,i)=>{av(id,i);const w=$("#md .avw");if(w)w.insertAdjacentHTML("afterend",`<button class="sbt" onclick="savePic(document.querySelector('#md .avw img').src)">💾 บันทึกรูป</button>`)};
+window.logView=id=>{const l=S.logs.find(x=>x.id==id);if(!l)return;const t=lt(l),s=set(l),ph=(l.photos&&l.photos.filter(Boolean).length?l.photos.filter(Boolean):[l.photo]).filter(Boolean);
+const row=r=>t=="c"?`${clock(r[0]||0)} นาที · ${r[1]||0} กม.`:t=="y"?`${r[0]||0} นาที`:`${r[0]||0} กก. × ${r[1]||0} ครั้ง${r[2]?" · "+r[2]+" วิ":""}`;
+const sub=R=>t=="c"?n1(R.reduce((a,r)=>a+(r[1]||0),0))+" กม.":t=="y"?n1(R.reduce((a,r)=>a+(r[0]||0),0))+" นาที":Math.round(R.reduce((a,r)=>a+(r[0]||0)*(r[1]||0),0))+" กก.";
+mdl(`<h3>${IC[t]} ${esc(s?s.name:"เซ็ตที่ลบแล้ว")}</h3><div class="mu">${l.date}${l.back?" · บันทึกย้อนหลัง":""}</div><div class="lv">${stats(l).map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join("")}</div>${l.entries.map(e=>`<div class="lx"><b>${esc(exName(e.ex))}</b>${e.rows.map((r,i)=>`<div><span>เซ็ต ${i+1}</span><span>${row(r)}</span></div>`).join("")}<div><b>รวมท่านี้</b><b>${sub(e.rows)}</b></div></div>`).join("")}${ph.map(u=>`<div class="lpv"><img src="${esc(u)}" alt="รูปออกกำลังกาย">${SB}</div>`).join("")}<div class="row" style="margin-top:10px"><button onclick="cls()">ปิด</button><button class="pri" onclick="eLog('${l.id}')">แก้ไข</button></div>`)};
+/* back-dated entry: counts toward points, never a check-in */
+window.backAdd=()=>mdl(`<h3>บันทึกย้อนหลัง</h3><label>วันที่<input type="date" id="bk_d" value="${sel}" max="${today()}"></label><p class="mu">ได้แต้มรายสัปดาห์/เดือน แต่ไม่นับเช็คอิน</p>${["c","w","y"].map(t=>S.sets.filter(s=>s.type==t).map(s=>`<button style="display:block;width:100%;text-align:left;margin:6px 0" onclick="backPick('${s.id}')">${IC[t]} ${esc(s.name)}</button>`).join("")).join("")}<button onclick="cls()">ยกเลิก</button>`);
+window.backPick=sid=>{const s=S.sets.find(x=>x.id==sid),d=$("#bk_d").value||sel;if(d>today())return toast("เลือกวันที่ผ่านมาแล้ว");PS=s;const t=s.type;
+const entries=exs(s).map(e=>{const box=document.createElement("div");box.innerHTML=Array.from({length:s.rd||1},(_,r)=>rowsH(e,r+1)).join("");const rows=[...box.querySelectorAll(".rw")].map(r=>{const i=[...r.querySelectorAll("input")].map(x=>parseFloat(x.value)||0);return t=="c"?[(i[0]||0)*60+(i[1]||0),i[2]||0]:t=="y"?[i[0]||0,0]:[i[0]||0,i[1]||0,i[2]||0]});return{ex:e.id,rows:rows.length?rows:[[0,0,0]]}});
+EL={id:"l"+uid2(),date:d,set:sid,t,dur:0,entries,photos:[],photo:"",back:1,isNew:1};eLb()};
+const eb=eLb;eLb=function(){eb();if(EL.isNew){const h=$("#md .elg h3"),x=$("#md .eh.top .ex");if(h)h.textContent="บันทึกย้อนหลัง";if(x)x.remove()}};
+const ls0=lsave;lsave=function(){lsync();if(!EL.back){ls0();return}
+if(EL.date>today())return toast("เลือกวันที่ผ่านมาแล้ว");const had=S.ci[EL.date];
+if(EL.isNew){const keep=EL.entries.map(e=>({...e,rows:e.rows.filter(r=>r.some(v=>v))})).filter(e=>e.rows.length);if(!keep.length||(EL.t=="w"&&!EL.dur&&!keep.some(e=>e.rows.some(r=>r[0]||r[1]))))return toast("กรอกข้อมูลก่อนบันทึก");const l={...EL,entries:keep};delete l.isNew;S.logs.push(l);sel=l.date;save();cls();toast("บันทึกย้อนหลังแล้ว")}
+else{ls0();if(!had)delete S.ci[EL.date];save();render()}};
+render();
+})();
+</script>
+<script>
+/* v42: week icons, new detail layout */
+(()=>{
+const st=document.createElement("style");st.textContent=`
+.hw button{padding:6px 0 4px!important;min-height:96px;display:flex;flex-direction:column;align-items:center}
+.hw i{font-style:normal;font-size:12px;line-height:1.5;margin-top:auto;display:flex;flex-wrap:wrap;justify-content:center}
+#md:has(.lg2){background:linear-gradient(180deg,#431718 0,#3a171b 22%,#1c1a2b 45%,#10182e 66%,#3e2a28 100%)!important;align-items:flex-start!important;overflow:auto}
+#md>div:has(.lg2){background:none!important;box-shadow:none!important;border:0!important;width:100%;max-width:440px!important;max-height:none!important;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 12px 30px!important;box-sizing:border-box;overflow:visible}
+.lg2 .lt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 8px;color:#a3aac0}
+.lg2 .lt .ib{width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#2e3957;color:#fff;margin-left:6px}
+.lg2 .gr{display:grid;grid-template-columns:28% minmax(0,1fr);gap:8px;align-items:start}.lg2 .gr.np{grid-template-columns:minmax(0,1fr)}
+.lg2 .pc{display:flex;flex-direction:column;gap:8px}.lg2 .pc>div{position:relative}
+#md .lg2 .pc img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;max-height:none;margin:0;border-radius:10px}
+.lg2 .pc button{position:absolute;right:4px;bottom:4px;width:30px;height:28px;padding:0;border:0;border-radius:8px;background:rgba(16,24,46,.75)}
+.lg2 .lv{margin:0}.lg2 .lv>div{min-width:0;overflow-wrap:anywhere}.lg2 .lx{margin:8px 0 0}.lg2 .lx>div{flex-wrap:wrap}
+.lg2 .cx{display:block;margin:20px auto 0;width:40px;height:40px;padding:0;border-radius:50%;border:0;background:#2e3957;color:#fff}`;document.head.appendChild(st);
+/* rearrange the detail view: photos left, numbers right */
+const lv=logView;window.logView=id=>{lv(id);const l=S.logs.find(x=>x.id==id),root=$("#md>div");if(!l)return;
+const h=root.querySelector("h3"),date=root.querySelector(".mu"),nums=root.querySelector(".lv"),ex=[...root.querySelectorAll(".lx")],ph=[...root.querySelectorAll(".lpv img")].map(x=>x.getAttribute("src"));
+const icon=d=>`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const one=ex.length==1;
+mdl(`<div class="lg2">${h.outerHTML}<div class="lt"><span>${date.innerHTML}</span><span><button class="ib" onclick="eLog('${id}')" aria-label="แก้ไข">${icon("M4 20h4L19 9l-4-4L4 16z")}</button><button class="ib" onclick="dl('${id}')" aria-label="ลบ">${icon("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13")}</button></span></div><div class="gr${ph.length?"":" np"}">${ph.length?`<div class="pc">${ph.map(u=>`<div><img src="${esc(u)}" alt="รูปออกกำลังกาย"><button onclick="savePic(this.previousElementSibling.src)" aria-label="บันทึกรูป">💾</button></div>`).join("")}</div>`:""}<div>${nums.outerHTML}${one?ex[0].outerHTML:""}</div></div>${one?"":ex.map(e=>e.outerHTML).join("")}<button class="cx" onclick="cls()" aria-label="ปิด">✕</button></div>`)};
+render();
+})();
+</script>
+<script>
 /* web version: online sync, catalog, AI */
 (()=>{
 const LS=localStorage,KEY=()=>LS.getItem("fqk"),mine=k=>/^(fq|fq_.+|fqp|fqc)$/.test(k);
@@ -1124,10 +1194,16 @@ async function sync(){if(!KEY()||busy)return;busy=1;try{
     const t=String(Date.now());await put("state",local);await put("ts",t);LS.setItem("fqst",t);LS.setItem("fqh",hash(local))}
 }catch(e){if(e.message=="401")toast("รหัสซิงก์ไม่ถูกต้อง")}finally{busy=0}}
 // AI estimate through our own server; on any failure go on to manual values
-window.webAI=async(q,{images})=>{try{if(!KEY())throw 0;const imgs=[];for(const b of images)imgs.push((await b64(b)).split(",")[1]);return await api("ai",{method:"POST",body:JSON.stringify({prompt:q,images:imgs})})}catch(e){return{text:JSON.stringify({note:"AI ยังใช้ไม่ได้ กรอกค่าเองได้"})}}};
+window.webAI=async(q,{images})=>{const fail=why=>({text:JSON.stringify({note:"AI ใช้ไม่ได้: "+why+" (กรอกค่าเองได้)"})});
+try{if(!KEY())return fail("เครื่องนี้ยังไม่ได้ใส่รหัสซิงก์ กดรูปบัญชีเพื่อใส่");const imgs=[];for(const b of images)imgs.push((await b64(b)).split(",")[1]);
+const r=await fetch("/api/ai",{method:"POST",headers:{"x-key":KEY()},body:JSON.stringify({prompt:q,images:imgs})});let d={};try{d=await r.json()}catch(e){return fail("ไม่พบ _worker.js บนเว็บ ("+r.status+")")}
+if(r.status==401)return fail("รหัสในเครื่องไม่ตรงกับ SYNC_KEY");if(r.status==501)return fail("Cloudflare ยังไม่มี GEMINI_API_KEY หรือ ANTHROPIC_API_KEY ใส่แล้วต้อง deploy ใหม่");
+if(!r.ok)return fail("ผู้ให้บริการ AI ตอบ "+(d.status||r.status)+" "+(d.detail||""));const m=(d.text||"").match(/\{[\s\S]*\}/);if(!m)return fail("AI ไม่ได้ตอบเป็นตัวเลข");JSON.parse(m[0]);return{text:m[0]}}catch(e){return fail(e.message||"เชื่อมต่อไม่ได้")}};
 window.webAI.limits=async()=>({images:true});
 const acc0=acc;acc=function(){acc0();$("#md>div").insertAdjacentHTML("beforeend",`<div style="margin-top:10px"><button class="pri" onclick="syncSet()">☁️ ${KEY()?"ซิงก์ออนไลน์เปิดอยู่":"เปิดซิงก์ออนไลน์"}</button></div>`)};
-window.syncSet=()=>{const k=prompt("ใส่รหัสซิงก์ (ตรงกับ SYNC_KEY ใน Cloudflare) เว้นว่างเพื่อปิด",KEY()||"");if(k===null)return;["fqst","fqh","fqup"].forEach(x=>LS.removeItem(x));if(k.trim()){LS.setItem("fqk",k.trim());sync()}else LS.removeItem("fqk");cls()};
+window.syncSet=()=>{const k=prompt("ใส่รหัสซิงก์ (ตรงกับ SYNC_KEY ใน Cloudflare) เว้นว่างเพื่อปิด",KEY()||"");if(k===null)return;["fqst","fqh","fqup"].forEach(x=>LS.removeItem(x));const own=k.trim()&&hash(k.trim()),before=LS.getItem("fqown")||(KEY()&&hash(KEY()));
+if(own&&before&&own!==before){if(!confirm("รหัสนี้เป็นอีกบัญชี ข้อมูลในเครื่องนี้จะถูกล้างก่อนโหลดบัญชีใหม่ ดำเนินการต่อไหม"))return;Object.keys(LS).filter(mine).forEach(x=>LS.removeItem(x));LS.setItem("fqk",k.trim());LS.setItem("fqown",own);location.reload();return}
+if(own)LS.setItem("fqown",own);else if(before)LS.setItem("fqown",before);if(k.trim()){LS.setItem("fqk",k.trim());sync()}else LS.removeItem("fqk");cls()};
 // exercises and pictures listed in catalog.json (kept in the repo with media/)
 async function catalog(){try{const r=await fetch("catalog.json",{cache:"no-store"});if(!r.ok)return;const t=await r.text(),c=JSON.parse(t),h=hash(t);if(S.catv===h)return;
   ["ex","sets"].forEach(n=>(c[n]||[]).forEach(x=>{const e=S[n].find(y=>y.id==x.id);e?Object.assign(e,x):S[n].push(x)}));S.catv=h;save();render()}catch(e){}}
